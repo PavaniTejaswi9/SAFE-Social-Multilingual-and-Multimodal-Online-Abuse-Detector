@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeGuard - Content Moderation</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <svg class="shield-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+                <h1>SafeGuard</h1>
+            </div>
+            <div class="status-indicator" id="statusIndicator">
+                <div class="status-dot"></div>
+                <span id="statusText">Active</span>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="toggle-section">
+                <div class="toggle-item">
+                    <div class="toggle-info">
+                        <h3>Real-time Protection</h3>
+                        <p>Monitor and filter content as you browse</p>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="mainToggle" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">🛡️</div>
+                    <div class="stat-info">
+                        <span class="stat-number" id="blockedCount">0</span>
+                        <span class="stat-label">Blocked Today</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⚠️</div>
+                    <div class="stat-info">
+                        <span class="stat-number" id="warningCount">0</span>
+                        <span class="stat-label">Warnings</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detection-categories">
+                <h3>Detection Categories</h3>
+                <div class="category-list">
+                    <div class="category-item">
+                        <label class="category-label">
+                            <input type="checkbox" id="textAbuse" checked>
+                            <span class="checkmark"></span>
+                            Abusive Text
+                        </label>
+                        <select id="textSensitivity" class="sensitivity-select">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                    
+                    <div class="category-item">
+                        <label class="category-label">
+                            <input type="checkbox" id="offensiveMemes" checked>
+                            <span class="checkmark"></span>
+                            Offensive Memes
+                        </label>
+                        <select id="memeSensitivity" class="sensitivity-select">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                    
+                    <div class="category-item">
+                        <label class="category-label">
+                            <input type="checkbox" id="regionalLanguage" checked>
+                            <span class="checkmark"></span>
+                            Regional Languages
+                        </label>
+                        <select id="languageSensitivity" class="sensitivity-select">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                    
+                    <div class="category-item">
+                        <label class="category-label">
+                            <input type="checkbox" id="codeMixed" checked>
+                            <span class="checkmark"></span>
+                            Code-Mixed Text
+                        </label>
+                        <select id="codeMixedSensitivity" class="sensitivity-select">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-settings">
+                <h3>Content Actions</h3>
+                <div class="action-options">
+                    <label class="radio-option">
+                        <input type="radio" name="action" value="blur" checked>
+                        <span class="radio-mark"></span>
+                        <div class="option-info">
+                            <strong>Blur Content</strong>
+                            <span>Hide content with blur effect</span>
+                        </div>
+                    </label>
+                    
+                    <label class="radio-option">
+                        <input type="radio" name="action" value="hide">
+                        <span class="radio-mark"></span>
+                        <div class="option-info">
+                            <strong>Hide Completely</strong>
+                            <span>Remove content from view</span>
+                        </div>
+                    </label>
+                    
+                    <label class="radio-option">
+                        <input type="radio" name="action" value="warn">
+                        <span class="radio-mark"></span>
+                        <div class="option-info">
+                            <strong>Show Warning</strong>
+                            <span>Display warning with option to view</span>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <div class="recent-activity">
+                <h3>Recent Activity</h3>
+                <div class="activity-list" id="activityList">
+                    <div class="activity-item">
+                        <div class="activity-icon high-severity">⚠️</div>
+                        <div class="activity-details">
+                            <span class="activity-type">Abusive Comment</span>
+                            <span class="activity-time">2 minutes ago</span>
+                            <span class="activity-site">twitter.com</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <button class="settings-btn" id="settingsBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="m12 1 1.9 1.9"></path>
+                    <path d="m21 12 1.9-1.9"></path>
+                    <path d="m12 23-1.9-1.9"></path>
+                    <path d="m3 12-1.9 1.9"></path>
+                    <path d="m13.4 2.6-1.9-1.9"></path>
+                    <path d="m10.6 21.4 1.9 1.9"></path>
+                    <path d="m21.4 13.4 1.9-1.9"></path>
+                    <path d="m2.6 10.6-1.9 1.9"></path>
+                </svg>
+                Advanced Settings
+            </button>
+        </footer>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

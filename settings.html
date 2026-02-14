@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeGuard - Advanced Settings</title>
+    <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <svg class="shield-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    </svg>
+                    <h1>SafeGuard Advanced Settings</h1>
+                </div>
+                <button class="close-btn" onclick="window.close()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="settings-grid">
+                <!-- Language Settings -->
+                <section class="settings-section">
+                    <h2>Language & Regional Settings</h2>
+                    <div class="setting-group">
+                        <label class="setting-label">
+                            Primary Languages
+                            <select multiple class="multi-select" id="primaryLanguages">
+                                <option value="en" selected>English</option>
+                                <option value="hi" selected>Hindi</option>
+                                <option value="es">Spanish</option>
+                                <option value="fr">French</option>
+                                <option value="de">German</option>
+                                <option value="ja">Japanese</option>
+                                <option value="ko">Korean</option>
+                                <option value="zh">Chinese</option>
+                                <option value="ar">Arabic</option>
+                                <option value="pt">Portuguese</option>
+                            </select>
+                        </label>
+                        
+                        <label class="setting-label">
+                            <input type="checkbox" id="enableCodeMixedDetection" checked>
+                            <span class="checkmark"></span>
+                            Enable Code-Mixed Language Detection
+                        </label>
+                        
+                        <label class="setting-label">
+                            Regional Slang Sensitivity
+                            <input type="range" id="slangSensitivity" min="1" max="10" value="5" class="slider">
+                            <span class="slider-value">5</span>
+                        </label>
+                    </div>
+                </section>
+
+                <!-- Detection Models -->
+                <section class="settings-section">
+                    <h2>AI Detection Models</h2>
+                    <div class="setting-group">
+                        <div class="model-card">
+                            <div class="model-info">
+                                <h3>Text Analysis Model</h3>
+                                <p>mBERT-based multilingual abuse detection</p>
+                                <span class="model-status active">Active</span>
+                            </div>
+                            <div class="model-controls">
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="textModel" checked>
+                                    <span class="slider-toggle"></span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="model-card">
+                            <div class="model-info">
+                                <h3>Image Analysis Model</h3>
+                                <p>CNN-based offensive content detection</p>
+                                <span class="model-status active">Active</span>
+                            </div>
+                            <div class="model-controls">
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="imageModel" checked>
+                                    <span class="slider-toggle"></span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="model-card">
+                            <div class="model-info">
+                                <h3>OCR Processing</h3>
+                                <p>Tesseract-based text extraction from images</p>
+                                <span class="model-status active">Active</span>
+                            </div>
+                            <div class="model-controls">
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="ocrModel" checked>
+                                    <span class="slider-toggle"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Performance Settings -->
+                <section class="settings-section">
+                    <h2>Performance & Processing</h2>
+                    <div class="setting-group">
+                        <label class="setting-label">
+                            Processing Speed
+                            <select id="processingSpeed" class="select">
+                                <option value="fast">Fast (Lower Accuracy)</option>
+                                <option value="balanced" selected>Balanced</option>
+                                <option value="thorough">Thorough (Higher CPU)</option>
+                            </select>
+                        </label>
+                        
+                        <label class="setting-label">
+                            Batch Size
+                            <input type="number" id="batchSize" value="10" min="1" max="50" class="number-input">
+                        </label>
+                        
+                        <label class="setting-label">
+                            <input type="checkbox" id="enableCaching" checked>
+                            <span class="checkmark"></span>
+                            Enable Result Caching
+                        </label>
+                        
+                        <label class="setting-label">
+                            Cache Expiry (hours)
+                            <input type="number" id="cacheExpiry" value="24" min="1" max="168" class="number-input">
+                        </label>
+                    </div>
+                </section>
+
+                <!-- Site-Specific Settings -->
+                <section class="settings-section">
+                    <h2>Site-Specific Configuration</h2>
+                    <div class="setting-group">
+                        <div class="site-list">
+                            <div class="site-item">
+                                <div class="site-info">
+                                    <img src="https://twitter.com/favicon.ico" alt="Twitter" class="site-icon">
+                                    <span class="site-name">Twitter / X</span>
+                                </div>
+                                <div class="site-controls">
+                                    <select class="site-sensitivity">
+                                        <option value="low">Low</option>
+                                        <option value="medium" selected>Medium</option>
+                                        <option value="high">High</option>
+                                    </select>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider-toggle"></span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="site-item">
+                                <div class="site-info">
+                                    <img src="https://facebook.com/favicon.ico" alt="Facebook" class="site-icon">
+                                    <span class="site-name">Facebook</span>
+                                </div>
+                                <div class="site-controls">
+                                    <select class="site-sensitivity">
+                                        <option value="low">Low</option>
+                                        <option value="medium" selected>Medium</option>
+                                        <option value="high">High</option>
+                                    </select>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider-toggle"></span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="site-item">
+                                <div class="site-info">
+                                    <img src="https://instagram.com/favicon.ico" alt="Instagram" class="site-icon">
+                                    <span class="site-name">Instagram</span>
+                                </div>
+                                <div class="site-controls">
+                                    <select class="site-sensitivity">
+                                        <option value="low">Low</option>
+                                        <option value="medium" selected>Medium</option>
+                                        <option value="high">High</option>
+                                    </select>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider-toggle"></span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="site-item">
+                                <div class="site-info">
+                                    <img src="https://reddit.com/favicon.ico" alt="Reddit" class="site-icon">
+                                    <span class="site-name">Reddit</span>
+                                </div>
+                                <div class="site-controls">
+                                    <select class="site-sensitivity">
+                                        <option value="low">Low</option>
+                                        <option value="medium" selected>Medium</option>
+                                        <option value="high">High</option>
+                                    </select>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider-toggle"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button class="add-site-btn" id="addSiteBtn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            Add Custom Site
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Privacy & Data -->
+                <section class="settings-section">
+                    <h2>Privacy & Data Management</h2>
+                    <div class="setting-group">
+                        <label class="setting-label">
+                            <input type="checkbox" id="enableAnalytics" checked>
+                            <span class="checkmark"></span>
+                            Share Anonymous Usage Statistics
+                        </label>
+                        
+                        <label class="setting-label">
+                            <input type="checkbox" id="localProcessing" checked>
+                            <span class="checkmark"></span>
+                            Process All Data Locally
+                        </label>
+                        
+                        <div class="data-management">
+                            <button class="data-btn" id="exportDataBtn">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7,10 12,15 17,10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                                Export Data
+                            </button>
+                            
+                            <button class="data-btn danger" id="clearDataBtn">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="3,6 5,6 21,6"></polyline>
+                                    <path d="m19,6v14a2,2,0,0,1-2,2H7a2,2,0,0,1-2-2V6m3,0V4a2,2,0,0,1,2-2h4a2,2,0,0,1,2,2V6"></path>
+                                </svg>
+                                Clear All Data
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Advanced Options -->
+                <section class="settings-section">
+                    <h2>Advanced Options</h2>
+                    <div class="setting-group">
+                        <label class="setting-label">
+                            <input type="checkbox" id="developerMode">
+                            <span class="checkmark"></span>
+                            Developer Mode (Debug Logs)
+                        </label>
+                        
+                        <label class="setting-label">
+                            Custom Filter Rules
+                            <textarea id="customRules" class="textarea" placeholder="Enter custom filtering rules (JSON format)..."></textarea>
+                        </label>
+                        
+                        <label class="setting-label">
+                            API Endpoint (for enterprise)
+                            <input type="url" id="apiEndpoint" class="text-input" placeholder="https://api.your-domain.com">
+                        </label>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p>SafeGuard Content Moderation v1.0.0</p>
+                    <p>Protecting your browsing experience with AI-powered real-time content filtering</p>
+                </div>
+                <div class="footer-actions">
+                    <button class="btn btn-secondary" id="resetBtn">Reset to Defaults</button>
+                    <button class="btn btn-primary" id="saveBtn">Save Settings</button>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modal for confirmations -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modalTitle">Confirm Action</h3>
+                <button class="modal-close" id="modalClose">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-content">
+                <p id="modalMessage">Are you sure you want to proceed?</p>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" id="modalCancel">Cancel</button>
+                <button class="btn btn-primary" id="modalConfirm">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="settings.js"></script>
+</body>
+</html>
